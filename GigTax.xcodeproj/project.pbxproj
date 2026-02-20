@@ -1,0 +1,530 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00AEAFCB0D848A99F9E0093 /* StatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B966C3CFE9B64F34BDBF061C /* StatCard.swift */; };
+		808A53D1BBC04BD0B41E3A0E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522464BA4E7D4EC5975C2C74 /* Theme.swift */; };
+		8F5DCAD35FA141688A702BCA /* GigTaxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20CFCAC31AFC4CE495BD28ED /* GigTaxApp.swift */; };
+		EB523C7588374D0A9B758E2B /* DataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B95BCC961AA94D838A616116 /* DataModels.swift */; };
+		AF2D32928A924DEB90FAA8D5 /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61B89CCC5FA14806AF092B4A /* Enums.swift */; };
+		F14FA2E245C9493EB6270E70 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C17AE43722046AF8B5AFECE /* RootView.swift */; };
+		7B81A9390B28486A96B953D1 /* DataExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68568D1C37A6476592A8AA4F /* DataExportService.swift */; };
+		99FD11E682914A89B613DBD0 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4235ACC54924EA0906AA2AA /* LocationService.swift */; };
+		C2275A2BF78F4F9A9DD3B5BD /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34EBEA50D404ED5942409C0 /* NotificationService.swift */; };
+		5C3E828C5F7E486799863F37 /* PDFReportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 853B40FC31204E9ABBA29AFC /* PDFReportService.swift */; };
+		E46977E9EBD7440C8C2EB3AD /* ShareService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B9BE9562AC4E06ADDFD261 /* ShareService.swift */; };
+		D93A73B05B734E3886BEFF27 /* TaxCalculationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18371FB62097483BBF4A22E2 /* TaxCalculationService.swift */; };
+		A08E2EA0AD844F429A57E121 /* StandardVsActualView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B43192937B4B6B85E4903A /* StandardVsActualView.swift */; };
+		34BC94E745F343CAA264AD0B /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 421674C485E949A0AB9658C4 /* DashboardView.swift */; };
+		2DDC12F42F844D11B23EA8D2 /* DeductionFinderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F838154E2140EA9A008E0F /* DeductionFinderView.swift */; };
+		CCA7906BC23F4D6FA6E7E7B6 /* EarningsLoggerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D91D47BC6A44E678F583E77 /* EarningsLoggerView.swift */; };
+		5C053F3B58F5445582BCE8CC /* ExpenseTrackerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34BB18346469433D9BCEAC84 /* ExpenseTrackerView.swift */; };
+		F534A282EBF64F878CE7C442 /* HourlyRateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E97E7FD39FF340C0924209BD /* HourlyRateView.swift */; };
+		C1EDE75B8C97484B955D7ADE /* MileageTrackerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF326891B94A43E189F7EDF7 /* MileageTrackerView.swift */; };
+		FFE2139660C7465293E94F23 /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8469FA7744746BCBBE96395 /* MoreView.swift */; };
+		B701DEA84491448E80CCA367 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7F63D65637840C78375E717 /* OnboardingFlowView.swift */; };
+		BB60A41F6D964F398ADAFE0C /* QuarterlyEstimatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26500C8A7EDB42AD82A16134 /* QuarterlyEstimatorView.swift */; };
+		836A00489D334AC6A6B34F54 /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71FD2B93270E4435A24BCEE6 /* QuickAddView.swift */; };
+		07C17C9F9199497D807D300E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB892EA4F71C442C9DED8CDA /* SettingsView.swift */; };
+		9ED15750F93A40C190D70BA2 /* ShareableCardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A172E381B84A2A991DCBC6 /* ShareableCardsView.swift */; };
+		CBC530322BBF4EA9A566B325 /* TaxCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B39F5B2F0FB4E1B932AEC3B /* TaxCalendarView.swift */; };
+		0095ACB144DF42118EAC1A54 /* TaxEducationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92B4824AB26F468AB398C36E /* TaxEducationView.swift */; };
+		55F2DD5A45DF4F1282952048 /* TaxHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA749BD6E4B54CBC8BC62E47 /* TaxHubView.swift */; };
+		F3A311C597B94D0A9EDB0C06 /* TaxPiggyBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD0427892284DD18C954557 /* TaxPiggyBankView.swift */; };
+		9F22EBFF0C9C440E95488935 /* TaxReportsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D31EF6F3BE64811B7CEC2B7 /* TaxReportsView.swift */; };
+		C585522A2EA44729BCF57D27 /* ThresholdTrackerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B69599C3D2B34FCC98D776C5 /* ThresholdTrackerView.swift */; };
+		43A076232A4A4AD39A2801D8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69B8A2AED9F44843BD783421 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		E285E88E9E1A4FE88974D2E9 /* GigTax.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GigTax.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B966C3CFE9B64F34BDBF061C /* StatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCard.swift; sourceTree = "<group>"; };
+		522464BA4E7D4EC5975C2C74 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		20CFCAC31AFC4CE495BD28ED /* GigTaxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GigTaxApp.swift; sourceTree = "<group>"; };
+		B95BCC961AA94D838A616116 /* DataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataModels.swift; sourceTree = "<group>"; };
+		61B89CCC5FA14806AF092B4A /* Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enums.swift; sourceTree = "<group>"; };
+		0C17AE43722046AF8B5AFECE /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		68568D1C37A6476592A8AA4F /* DataExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataExportService.swift; sourceTree = "<group>"; };
+		A4235ACC54924EA0906AA2AA /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		A34EBEA50D404ED5942409C0 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		853B40FC31204E9ABBA29AFC /* PDFReportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFReportService.swift; sourceTree = "<group>"; };
+		B7B9BE9562AC4E06ADDFD261 /* ShareService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareService.swift; sourceTree = "<group>"; };
+		18371FB62097483BBF4A22E2 /* TaxCalculationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaxCalculationService.swift; sourceTree = "<group>"; };
+		B5B43192937B4B6B85E4903A /* StandardVsActualView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandardVsActualView.swift; sourceTree = "<group>"; };
+		421674C485E949A0AB9658C4 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		53F838154E2140EA9A008E0F /* DeductionFinderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeductionFinderView.swift; sourceTree = "<group>"; };
+		2D91D47BC6A44E678F583E77 /* EarningsLoggerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarningsLoggerView.swift; sourceTree = "<group>"; };
+		34BB18346469433D9BCEAC84 /* ExpenseTrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpenseTrackerView.swift; sourceTree = "<group>"; };
+		E97E7FD39FF340C0924209BD /* HourlyRateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyRateView.swift; sourceTree = "<group>"; };
+		CF326891B94A43E189F7EDF7 /* MileageTrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MileageTrackerView.swift; sourceTree = "<group>"; };
+		A8469FA7744746BCBBE96395 /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
+		F7F63D65637840C78375E717 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		26500C8A7EDB42AD82A16134 /* QuarterlyEstimatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuarterlyEstimatorView.swift; sourceTree = "<group>"; };
+		71FD2B93270E4435A24BCEE6 /* QuickAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddView.swift; sourceTree = "<group>"; };
+		EB892EA4F71C442C9DED8CDA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		D9A172E381B84A2A991DCBC6 /* ShareableCardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareableCardsView.swift; sourceTree = "<group>"; };
+		7B39F5B2F0FB4E1B932AEC3B /* TaxCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaxCalendarView.swift; sourceTree = "<group>"; };
+		92B4824AB26F468AB398C36E /* TaxEducationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaxEducationView.swift; sourceTree = "<group>"; };
+		AA749BD6E4B54CBC8BC62E47 /* TaxHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaxHubView.swift; sourceTree = "<group>"; };
+		7FD0427892284DD18C954557 /* TaxPiggyBankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaxPiggyBankView.swift; sourceTree = "<group>"; };
+		9D31EF6F3BE64811B7CEC2B7 /* TaxReportsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaxReportsView.swift; sourceTree = "<group>"; };
+		B69599C3D2B34FCC98D776C5 /* ThresholdTrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThresholdTrackerView.swift; sourceTree = "<group>"; };
+		69B8A2AED9F44843BD783421 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B6E228E8941247B59A8DCF16 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DC7E09501338475C8A0E4928 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8EFAA410447644A982C6ABFF = {
+			isa = PBXGroup;
+			children = (
+				E962C5E50A984662BC70C96C /* GigTax */,
+				D17985C7833B46CABF01E1E6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D17985C7833B46CABF01E1E6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E285E88E9E1A4FE88974D2E9 /* GigTax.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E962C5E50A984662BC70C96C /* GigTax */ = {
+			isa = PBXGroup;
+			children = (
+				20CFCAC31AFC4CE495BD28ED,
+				0C17AE43722046AF8B5AFECE,
+				F64B7C4080ED4AE6960041B9,
+				88E6690D4DFA42968DB43B00,
+				4D62A36C122A4A39A638DD3C,
+				EBA8956DCCE2415683792D2F,
+				69B8A2AED9F44843BD783421,
+				B6E228E8941247B59A8DCF16,
+			);
+			path = GigTax;
+			sourceTree = "<group>";
+		};
+		F64B7C4080ED4AE6960041B9 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B95BCC961AA94D838A616116,
+				61B89CCC5FA14806AF092B4A,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4D62A36C122A4A39A638DD3C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				68568D1C37A6476592A8AA4F,
+				A4235ACC54924EA0906AA2AA,
+				A34EBEA50D404ED5942409C0,
+				853B40FC31204E9ABBA29AFC,
+				B7B9BE9562AC4E06ADDFD261,
+				18371FB62097483BBF4A22E2,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		EBA8956DCCE2415683792D2F /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B966C3CFE9B64F34BDBF061C,
+				522464BA4E7D4EC5975C2C74,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		88E6690D4DFA42968DB43B00 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A8469FA7744746BCBBE96395,
+				71FD2B93270E4435A24BCEE6,
+				AA749BD6E4B54CBC8BC62E47,
+				8D332DE9378444FF9423ED83,
+				37C69E8B02114C7D9C418613,
+				733DCE97000F4834BC256C01,
+				3C9EDBA6D5C54913B2AE85FD,
+				460A456E997342E29B6218A5,
+				ED553E873A2D47F4993B360F,
+				78066ACA800049D78DB8E628,
+				D15BCDC2461D431FAF8D5A0A,
+				8ABF60595E864D229CDFD322,
+				DDB2287ED4BA48249D1FCE80,
+				9439F75507E441A0AC376ABB,
+				FE462DA64D4A4E14A35235FB,
+				470259B98AE84E658BB67B8A,
+				314CC5D555C24344A292B65F,
+				EB52758B77314F9FA9F9893A,
+				08A4A54089584B609CDA8B20,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8D332DE9378444FF9423ED83 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				F7F63D65637840C78375E717,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		37C69E8B02114C7D9C418613 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				421674C485E949A0AB9658C4,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		733DCE97000F4834BC256C01 /* Mileage */ = {
+			isa = PBXGroup;
+			children = (
+				CF326891B94A43E189F7EDF7,
+			);
+			path = Mileage;
+			sourceTree = "<group>";
+		};
+		3C9EDBA6D5C54913B2AE85FD /* Expenses */ = {
+			isa = PBXGroup;
+			children = (
+				34BB18346469433D9BCEAC84,
+			);
+			path = Expenses;
+			sourceTree = "<group>";
+		};
+		460A456E997342E29B6218A5 /* Earnings */ = {
+			isa = PBXGroup;
+			children = (
+				2D91D47BC6A44E678F583E77,
+			);
+			path = Earnings;
+			sourceTree = "<group>";
+		};
+		ED553E873A2D47F4993B360F /* TaxPiggyBank */ = {
+			isa = PBXGroup;
+			children = (
+				7FD0427892284DD18C954557,
+			);
+			path = TaxPiggyBank;
+			sourceTree = "<group>";
+		};
+		78066ACA800049D78DB8E628 /* QuarterlyEstimator */ = {
+			isa = PBXGroup;
+			children = (
+				26500C8A7EDB42AD82A16134,
+			);
+			path = QuarterlyEstimator;
+			sourceTree = "<group>";
+		};
+		D15BCDC2461D431FAF8D5A0A /* DeductionFinder */ = {
+			isa = PBXGroup;
+			children = (
+				53F838154E2140EA9A008E0F,
+			);
+			path = DeductionFinder;
+			sourceTree = "<group>";
+		};
+		8ABF60595E864D229CDFD322 /* Calculator */ = {
+			isa = PBXGroup;
+			children = (
+				B5B43192937B4B6B85E4903A,
+			);
+			path = Calculator;
+			sourceTree = "<group>";
+		};
+		DDB2287ED4BA48249D1FCE80 /* ThresholdTracker */ = {
+			isa = PBXGroup;
+			children = (
+				B69599C3D2B34FCC98D776C5,
+			);
+			path = ThresholdTracker;
+			sourceTree = "<group>";
+		};
+		9439F75507E441A0AC376ABB /* HourlyRate */ = {
+			isa = PBXGroup;
+			children = (
+				E97E7FD39FF340C0924209BD,
+			);
+			path = HourlyRate;
+			sourceTree = "<group>";
+		};
+		FE462DA64D4A4E14A35235FB /* TaxReports */ = {
+			isa = PBXGroup;
+			children = (
+				9D31EF6F3BE64811B7CEC2B7,
+			);
+			path = TaxReports;
+			sourceTree = "<group>";
+		};
+		470259B98AE84E658BB67B8A /* TaxCalendar */ = {
+			isa = PBXGroup;
+			children = (
+				7B39F5B2F0FB4E1B932AEC3B,
+			);
+			path = TaxCalendar;
+			sourceTree = "<group>";
+		};
+		314CC5D555C24344A292B65F /* TaxEducation */ = {
+			isa = PBXGroup;
+			children = (
+				92B4824AB26F468AB398C36E,
+			);
+			path = TaxEducation;
+			sourceTree = "<group>";
+		};
+		EB52758B77314F9FA9F9893A /* ShareableCards */ = {
+			isa = PBXGroup;
+			children = (
+				D9A172E381B84A2A991DCBC6,
+			);
+			path = ShareableCards;
+			sourceTree = "<group>";
+		};
+		08A4A54089584B609CDA8B20 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				EB892EA4F71C442C9DED8CDA,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		95729852885D4F64B1A0A606 /* GigTax */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 25915EC18E62464CB369DA63 /* Build configuration list for PBXNativeTarget "GigTax" */;
+			buildPhases = (
+				1C051988EF334A6FA43AE3DA /* Sources */,
+				DC7E09501338475C8A0E4928 /* Frameworks */,
+				1782598A3F4D4DC0B2BBBD1F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GigTax;
+			productName = GigTax;
+			productReference = E285E88E9E1A4FE88974D2E9 /* GigTax.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A2C229AEADA846DA81E45E85 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 8DDCEC187DAD443F9D52654F /* Build configuration list for PBXProject "GigTax" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8EFAA410447644A982C6ABFF;
+			productRefGroup = D17985C7833B46CABF01E1E6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				95729852885D4F64B1A0A606 /* GigTax */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1782598A3F4D4DC0B2BBBD1F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43A076232A4A4AD39A2801D8 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1C051988EF334A6FA43AE3DA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00AEAFCB0D848A99F9E0093,
+				808A53D1BBC04BD0B41E3A0E,
+				8F5DCAD35FA141688A702BCA,
+				EB523C7588374D0A9B758E2B,
+				AF2D32928A924DEB90FAA8D5,
+				F14FA2E245C9493EB6270E70,
+				7B81A9390B28486A96B953D1,
+				99FD11E682914A89B613DBD0,
+				C2275A2BF78F4F9A9DD3B5BD,
+				5C3E828C5F7E486799863F37,
+				E46977E9EBD7440C8C2EB3AD,
+				D93A73B05B734E3886BEFF27,
+				A08E2EA0AD844F429A57E121,
+				34BC94E745F343CAA264AD0B,
+				2DDC12F42F844D11B23EA8D2,
+				CCA7906BC23F4D6FA6E7E7B6,
+				5C053F3B58F5445582BCE8CC,
+				F534A282EBF64F878CE7C442,
+				C1EDE75B8C97484B955D7ADE,
+				FFE2139660C7465293E94F23,
+				B701DEA84491448E80CCA367,
+				BB60A41F6D964F398ADAFE0C,
+				836A00489D334AC6A6B34F54,
+				07C17C9F9199497D807D300E,
+				9ED15750F93A40C190D70BA2,
+				CBC530322BBF4EA9A566B325,
+				0095ACB144DF42118EAC1A54,
+				55F2DD5A45DF4F1282952048,
+				F3A311C597B94D0A9EDB0C06,
+				9F22EBFF0C9C440E95488935,
+				C585522A2EA44729BCF57D27,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0A431206A11D4C2F934D51DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSTMGR_THIN_ASSET_PACKS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		EF6C624632964E1B9857EA0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSTMGR_THIN_ASSET_PACKS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B0EBA2AA09C9465594952521 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J58UQ6F38C;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GigTax/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vertexlabsolutions.gigtax;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FEAA76B710B94679AED5AE86 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = J58UQ6F38C;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GigTax/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vertexlabsolutions.gigtax;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8DDCEC187DAD443F9D52654F /* Build configuration list for PBXProject "GigTax" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A431206A11D4C2F934D51DC /* Debug */,
+				EF6C624632964E1B9857EA0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		25915EC18E62464CB369DA63 /* Build configuration list for PBXNativeTarget "GigTax" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B0EBA2AA09C9465594952521 /* Debug */,
+				FEAA76B710B94679AED5AE86 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = A2C229AEADA846DA81E45E85 /* Project object */;
+}

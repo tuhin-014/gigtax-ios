@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>GigTax</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>UIRequiresFullScreen</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>GigTax uses your location to track mileage for tax deductions while you drive for gig work.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>GigTax needs background location access to continue tracking your mileage when the app is in the background during trips.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>GigTax uses your camera to capture receipt photos for expense tracking.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>GigTax accesses your photo library to attach receipt images to expenses.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+</dict>
+</plist>
