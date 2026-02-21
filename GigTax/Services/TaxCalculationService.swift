@@ -51,8 +51,8 @@ struct TaxCalculationService {
         let taxableIncome = max(0, adjustedGrossIncome - standardDeduction)
         let federalIncomeTax = calculateFederalBrackets(taxableIncome: taxableIncome, filingStatus: filingStatus)
 
-        // State tax
-        let stateTax = taxableIncome * state.taxRate
+        // State tax (graduated brackets)
+        let stateTax = state.calculateStateTax(taxableIncome: taxableIncome)
 
         let totalTax = federalIncomeTax + selfEmploymentTax + stateTax
         let effectiveRate = totalEarnings > 0 ? totalTax / totalEarnings : 0

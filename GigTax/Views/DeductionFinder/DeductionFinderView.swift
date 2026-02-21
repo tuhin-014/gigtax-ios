@@ -198,8 +198,16 @@ struct DeductionRow: View {
                     .keyboardType(.decimalPad)
                     .frame(width: 80)
                     .textFieldStyle(.roundedBorder)
-                    .onSubmit {
-                        deduction.amount = Double(amountText) ?? 0
+                    .toolbar {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button("Done") {
+                                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                            }
+                        }
+                    }
+                    .onChange(of: amountText) { _, newValue in
+                        deduction.amount = Double(newValue) ?? 0
                         try? modelContext.save()
                     }
                     .accessibilityLabel("Amount for \(deduction.name)")

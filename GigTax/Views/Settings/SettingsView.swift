@@ -243,7 +243,9 @@ struct SettingsView: View {
 
     private func exportJSON() {
         guard let data = DataExportService.exportJSON(
-            earnings: earnings, expenses: expenses, trips: trips, piggyBankEntries: piggyEntries
+            earnings: earnings, expenses: expenses, trips: trips, piggyBankEntries: piggyEntries,
+            deductions: deductions, hoursLogs: hoursLogs, quarterlyPayments: quarterlyPayments,
+            calendarEvents: calendarEvents, userProfile: profiles.first, appConfig: appConfigs.first
         ) else { return }
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("gigtax_export.json")
         try? data.write(to: url)

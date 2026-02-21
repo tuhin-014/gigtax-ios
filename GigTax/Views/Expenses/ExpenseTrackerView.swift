@@ -8,6 +8,7 @@ struct ExpenseTrackerView: View {
     @State private var searchText = ""
     @State private var selectedCategory: ExpenseCategory? = nil
     @State private var showAddExpense = false
+    @State private var editingExpense: Expense?
 
     private var ytdTotal: Double {
         let startOfYear = Calendar.current.date(from: Calendar.current.dateComponents([.year], from: Date()))!
@@ -27,6 +28,14 @@ struct ExpenseTrackerView: View {
         return result
     }
 
+    private var categoryBreakdown: [(category: ExpenseCategory, total: Double)] {
+        var dict: [ExpenseCategory: Double] = [:]
+        for e in expenses {
+            dict[e.category, default: 0] += e.amount
+        }
+        return dict.map { ($0.key, $0.value) }.sorted { $0.total > $1.total }
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 8) {
@@ -37,6 +46,16 @@ struct ExpenseTrackerView: View {
                     .font(.system(size: 36, weight: .black, design: .rounded))
             }
             .padding()
+
+            // M4: Expense category pie chart
+            if !categoryBreakdown.isEmpty {
+                ExpensePieChart(breakdown: categoryBreakdown, total: expenses.reduce(0) { $0 + $1.amount }) { cat in
+                    selectedCategory = cat
+                }
+                .frame(height: 200)
+                .padding(.horizontal)
+                .padding(.bottom, 8)
+            }
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
@@ -55,6 +74,8 @@ struct ExpenseTrackerView: View {
             List {
                 ForEach(filteredExpenses) { expense in
                     ExpenseRow(expense: expense)
+                        .contentShape(Rectangle())
+                        .onTapGesture { editingExpense = expense }
                 }
                 .onDelete { indexSet in
                     for index in indexSet {
@@ -79,6 +100,9 @@ struct ExpenseTrackerView: View {
         }
         .sheet(isPresented: $showAddExpense) {
             AddExpenseView()
+        }
+        .sheet(item: $editingExpense) { expense in
+            EditExpenseView(expense: expense)
         }
     }
 }
@@ -219,5 +243,150 @@ struct AddExpenseView: View {
                 }
             }
         }
+    }
+}
+
+struct EditExpenseView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @Bindable var expense: Expense
+    @State private var amountText: String
+    @State private var category: ExpenseCategory
+    @State private var description: String
+    @State private var date: Date
+    @State private var notes: String
+
+    init(expense: Expense) {
+        self.expense = expense
+        _amountText = State(initialValue: String(format: "%.2f", expense.amount))
+        _category = State(initialValue: expense.category)
+        _description = State(initialValue: expense.expenseDescription)
+        _date = State(initialValue: expense.date)
+        _notes = State(initialValue: expense.notes ?? "")
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Amount") {
+                    TextField("$0.00", text: $amountText)
+                        .keyboardType(.decimalPad)
+                        .font(.system(size: 36, weight: .bold, design: .rounded))
+                }
+                Section("Category") {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack {
+                            ForEach(ExpenseCategory.allCases) { cat in
+                                ChipView(label: cat.displayName, emoji: cat.emoji, isSelected: category == cat) {
+                                    category = cat
+                                }
+                            }
+                        }
+                    }
+                }
+                Section("Details") {
+                    DatePicker("Date", selection: $date, displayedComponents: .date)
+                    TextField("Description", text: $description)
+                    TextField("Notes", text: $notes)
+                }
+            }
+            .navigationTitle("Edit Expense")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        expense.amount = Double(amountText) ?? 0
+                        expense.category = category
+                        expense.expenseDescription = description
+                        expense.date = date
+                        expense.notes = notes.isEmpty ? nil : notes
+                        try? modelContext.save()
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+}
+
+// M4: Simple pie chart for expense categories
+struct ExpensePieChart: View {
+    let breakdown: [(category: ExpenseCategory, total: Double)]
+    let total: Double
+    let onTapCategory: (ExpenseCategory) -> Void
+
+    private let colors: [Color] = [.moneyGreen, .goldAccent, .deepNavy, .coralAlert, .successTeal, .warmGray, .softSage, Color.purple]
+
+    var body: some View {
+        HStack(spacing: 16) {
+            // Pie
+            GeometryReader { geo in
+                let size = min(geo.size.width, geo.size.height)
+                ZStack {
+                    let slices = computeSlices()
+                    ForEach(Array(slices.enumerated()), id: \.offset) { index, slice in
+                        PieSlice(startAngle: slice.start, endAngle: slice.end)
+                            .fill(colors[index % colors.count])
+                            .onTapGesture { onTapCategory(slice.category) }
+                    }
+                }
+                .frame(width: size, height: size)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .frame(width: 140)
+
+            // Legend
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(Array(breakdown.prefix(6).enumerated()), id: \.offset) { index, item in
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(colors[index % colors.count])
+                            .frame(width: 10, height: 10)
+                        Text(item.category.displayName)
+                            .font(.caption2)
+                        Spacer()
+                        Text(total > 0 ? "\(Int(item.total / total * 100))%" : "0%")
+                            .font(.caption2)
+                            .foregroundStyle(.warmGray)
+                    }
+                    .onTapGesture { onTapCategory(item.category) }
+                }
+            }
+        }
+    }
+
+    private struct SliceData {
+        let category: ExpenseCategory
+        let start: Angle
+        let end: Angle
+    }
+
+    private func computeSlices() -> [SliceData] {
+        guard total > 0 else { return [] }
+        var current = Angle.zero
+        return breakdown.map { item in
+            let angle = Angle(degrees: 360 * item.total / total)
+            let slice = SliceData(category: item.category, start: current, end: current + angle)
+            current = current + angle
+            return slice
+        }
+    }
+}
+
+struct PieSlice: Shape {
+    let startAngle: Angle
+    let endAngle: Angle
+
+    func path(in rect: CGRect) -> Path {
+        let center = CGPoint(x: rect.midX, y: rect.midY)
+        let radius = min(rect.width, rect.height) / 2
+        var path = Path()
+        path.move(to: center)
+        path.addArc(center: center, radius: radius, startAngle: startAngle - .degrees(90), endAngle: endAngle - .degrees(90), clockwise: false)
+        path.closeSubpath()
+        return path
     }
 }

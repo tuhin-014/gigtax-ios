@@ -194,6 +194,118 @@ enum USState: String, Codable, CaseIterable, Identifiable {
     var hasNoIncomeTax: Bool {
         taxRate == 0.0
     }
+
+    /// Graduated state tax brackets: [(upperLimit, marginalRate)]
+    /// For flat-tax states, returns a single bracket. For no-tax states, returns empty.
+    var taxBrackets: [(Double, Double)] {
+        switch self {
+        // No income tax states
+        case .alaska, .florida, .nevada, .newHampshire, .southDakota, .tennessee, .texas, .washington, .wyoming:
+            return []
+
+        // Flat-tax states (single bracket)
+        case .arizona: return [(Double.greatestFiniteMagnitude, 0.025)]
+        case .colorado: return [(Double.greatestFiniteMagnitude, 0.044)]
+        case .illinois: return [(Double.greatestFiniteMagnitude, 0.0495)]
+        case .indiana: return [(Double.greatestFiniteMagnitude, 0.0305)]
+        case .kentucky: return [(Double.greatestFiniteMagnitude, 0.04)]
+        case .michigan: return [(Double.greatestFiniteMagnitude, 0.0425)]
+        case .mississippi: return [(Double.greatestFiniteMagnitude, 0.05)]
+        case .northCarolina: return [(Double.greatestFiniteMagnitude, 0.045)]
+        case .northDakota: return [(Double.greatestFiniteMagnitude, 0.0195)]
+        case .pennsylvania: return [(Double.greatestFiniteMagnitude, 0.0307)]
+        case .utah: return [(Double.greatestFiniteMagnitude, 0.0465)]
+        case .massachusetts: return [(Double.greatestFiniteMagnitude, 0.09)]
+        case .iowa: return [(Double.greatestFiniteMagnitude, 0.038)]
+
+        // Graduated-bracket states
+        case .alabama:
+            return [(500, 0.02), (3000, 0.04), (Double.greatestFiniteMagnitude, 0.05)]
+        case .arkansas:
+            return [(4300, 0.00), (8500, 0.02), (12700, 0.03), (24300, 0.034), (Double.greatestFiniteMagnitude, 0.039)]
+        case .california:
+            return [
+                (10412, 0.01), (24684, 0.02), (38959, 0.04), (54081, 0.06),
+                (68350, 0.08), (349137, 0.093), (418961, 0.103), (698271, 0.113),
+                (Double.greatestFiniteMagnitude, 0.133)
+            ]
+        case .connecticut:
+            return [(10000, 0.03), (50000, 0.05), (100000, 0.055), (200000, 0.06), (250000, 0.065), (500000, 0.069), (Double.greatestFiniteMagnitude, 0.0699)]
+        case .delaware:
+            return [(2000, 0.00), (5000, 0.022), (10000, 0.039), (20000, 0.048), (25000, 0.052), (60000, 0.0555), (Double.greatestFiniteMagnitude, 0.066)]
+        case .dc:
+            return [(10000, 0.04), (40000, 0.06), (60000, 0.065), (250000, 0.085), (500000, 0.0925), (1000000, 0.0975), (Double.greatestFiniteMagnitude, 0.1075)]
+        case .georgia:
+            return [(750, 0.01), (2250, 0.02), (3750, 0.03), (5250, 0.04), (7000, 0.05), (Double.greatestFiniteMagnitude, 0.0549)]
+        case .hawaii:
+            return [
+                (2400, 0.014), (4800, 0.032), (9600, 0.055), (14400, 0.064),
+                (19200, 0.068), (24000, 0.072), (36000, 0.076), (48000, 0.079),
+                (150000, 0.0825), (175000, 0.09), (200000, 0.10), (Double.greatestFiniteMagnitude, 0.11)
+            ]
+        case .idaho:
+            return [(1662, 0.01), (4987, 0.03), (8311, 0.045), (Double.greatestFiniteMagnitude, 0.058)]
+        case .kansas:
+            return [(15000, 0.031), (30000, 0.0525), (Double.greatestFiniteMagnitude, 0.057)]
+        case .louisiana:
+            return [(12500, 0.0185), (50000, 0.035), (Double.greatestFiniteMagnitude, 0.0425)]
+        case .maine:
+            return [(24500, 0.058), (58050, 0.0675), (Double.greatestFiniteMagnitude, 0.0715)]
+        case .maryland:
+            return [(1000, 0.02), (2000, 0.03), (3000, 0.04), (100000, 0.0475), (125000, 0.05), (150000, 0.0525), (250000, 0.055), (Double.greatestFiniteMagnitude, 0.0575)]
+        case .minnesota:
+            return [(30070, 0.0535), (98760, 0.068), (171220, 0.0785), (Double.greatestFiniteMagnitude, 0.0985)]
+        case .missouri:
+            return [(1207, 0.02), (2414, 0.025), (3621, 0.03), (4828, 0.035), (6035, 0.04), (7242, 0.045), (8449, 0.05), (Double.greatestFiniteMagnitude, 0.048)]
+        case .montana:
+            return [(3600, 0.01), (6300, 0.02), (9700, 0.03), (13000, 0.04), (16800, 0.05), (21600, 0.06), (Double.greatestFiniteMagnitude, 0.059)]
+        case .nebraska:
+            return [(3700, 0.0246), (22170, 0.0351), (35730, 0.0501), (Double.greatestFiniteMagnitude, 0.0584)]
+        case .newJersey:
+            return [(20000, 0.014), (35000, 0.0175), (40000, 0.035), (75000, 0.05525), (500000, 0.0637), (1000000, 0.0897), (Double.greatestFiniteMagnitude, 0.1075)]
+        case .newMexico:
+            return [(5500, 0.017), (11000, 0.032), (16000, 0.047), (210000, 0.049), (Double.greatestFiniteMagnitude, 0.059)]
+        case .newYork:
+            return [
+                (8500, 0.04), (11700, 0.045), (13900, 0.0525), (80650, 0.0585),
+                (215400, 0.0625), (1077550, 0.0685), (5000000, 0.0965),
+                (25000000, 0.103), (Double.greatestFiniteMagnitude, 0.109)
+            ]
+        case .ohio:
+            return [(26050, 0.00), (46100, 0.02765), (92150, 0.03226), (Double.greatestFiniteMagnitude, 0.035)]
+        case .oklahoma:
+            return [(1000, 0.0025), (2500, 0.0075), (3750, 0.0175), (4900, 0.0275), (7200, 0.0375), (Double.greatestFiniteMagnitude, 0.0475)]
+        case .oregon:
+            return [(3750, 0.0475), (9450, 0.0675), (125000, 0.0875), (Double.greatestFiniteMagnitude, 0.099)]
+        case .rhodeIsland:
+            return [(73450, 0.0375), (166950, 0.0475), (Double.greatestFiniteMagnitude, 0.0599)]
+        case .southCarolina:
+            return [(3200, 0.00), (16040, 0.03), (Double.greatestFiniteMagnitude, 0.064)]
+        case .vermont:
+            return [(45400, 0.0355), (110050, 0.066), (229550, 0.076), (Double.greatestFiniteMagnitude, 0.0875)]
+        case .virginia:
+            return [(3000, 0.02), (5000, 0.03), (17000, 0.05), (Double.greatestFiniteMagnitude, 0.0575)]
+        case .westVirginia:
+            return [(10000, 0.0236), (25000, 0.0315), (40000, 0.0354), (60000, 0.0472), (Double.greatestFiniteMagnitude, 0.0512)]
+        case .wisconsin:
+            return [(14320, 0.0354), (28640, 0.0465), (315310, 0.053), (Double.greatestFiniteMagnitude, 0.0765)]
+        }
+    }
+
+    /// Calculate state tax using graduated brackets
+    func calculateStateTax(taxableIncome: Double) -> Double {
+        let brackets = taxBrackets
+        if brackets.isEmpty { return 0 }
+        var tax: Double = 0
+        var previousLimit: Double = 0
+        for (limit, rate) in brackets {
+            if taxableIncome <= previousLimit { break }
+            let taxableAtRate = min(taxableIncome, limit) - previousLimit
+            tax += taxableAtRate * rate
+            previousLimit = limit
+        }
+        return tax
+    }
 }
 
 enum TripClassification: String, Codable {

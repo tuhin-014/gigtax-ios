@@ -12,6 +12,7 @@ struct MileageTrackerView: View {
     @State private var tripPurpose = ""
     @State private var tripClassification: TripClassification = .business
     @State private var filterClassification: TripClassification? = nil
+    @State private var editingTrip: Trip?
     @Query private var profiles: [UserProfile]
 
     private var mileageRate: Double { profiles.first?.mileageRate ?? 0.70 }
@@ -51,6 +52,9 @@ struct MileageTrackerView: View {
         }
         .sheet(isPresented: $showManualEntry) {
             ManualTripEntryView()
+        }
+        .sheet(item: $editingTrip) { trip in
+            EditTripView(trip: trip)
         }
         .sheet(isPresented: $showTripSummary) {
             if let trip = completedTrip {
@@ -189,9 +193,21 @@ struct MileageTrackerView: View {
             if filteredTrips.isEmpty {
                 EmptyStateView(emoji: "🚗", title: "No trips yet", message: "Start tracking to log your first trip")
             } else {
-                ForEach(filteredTrips) { trip in
-                    TripRow(trip: trip, mileageRate: mileageRate)
+                List {
+                    ForEach(filteredTrips) { trip in
+                        TripRow(trip: trip, mileageRate: mileageRate)
+                            .contentShape(Rectangle())
+                            .onTapGesture { editingTrip = trip }
+                    }
+                    .onDelete { indexSet in
+                        for index in indexSet {
+                            modelContext.delete(filteredTrips[index])
+                        }
+                        try? modelContext.save()
+                    }
                 }
+                .listStyle(.plain)
+                .frame(minHeight: CGFloat(filteredTrips.count) * 60)
             }
         }
     }
@@ -394,6 +410,70 @@ struct ManualTripEntryView: View {
                     }
                     .disabled(distance <= 0)
                     .accessibilityLabel("Save trip")
+                }
+            }
+        }
+    }
+}
+
+struct EditTripView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @Bindable var trip: Trip
+    @State private var date: Date
+    @State private var distance: Double
+    @State private var purpose: String
+    @State private var classification: TripClassification
+    @State private var startAddress: String
+    @State private var endAddress: String
+
+    init(trip: Trip) {
+        self.trip = trip
+        _date = State(initialValue: trip.date)
+        _distance = State(initialValue: trip.distanceMiles)
+        _purpose = State(initialValue: trip.purpose)
+        _classification = State(initialValue: trip.classification)
+        _startAddress = State(initialValue: trip.startAddress ?? "")
+        _endAddress = State(initialValue: trip.endAddress ?? "")
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                DatePicker("Date", selection: $date, displayedComponents: .date)
+                TextField("Start Location", text: $startAddress)
+                TextField("End Location", text: $endAddress)
+                HStack {
+                    Text("Distance (miles)")
+                    Spacer()
+                    TextField("0", value: $distance, format: .number)
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 80)
+                }
+                TextField("Purpose", text: $purpose)
+                Picker("Classification", selection: $classification) {
+                    Text("Business").tag(TripClassification.business)
+                    Text("Personal").tag(TripClassification.personal)
+                }
+            }
+            .navigationTitle("Edit Trip")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        trip.date = date
+                        trip.distanceMiles = distance
+                        trip.purpose = purpose
+                        trip.classification = classification
+                        trip.startAddress = startAddress.isEmpty ? nil : startAddress
+                        trip.endAddress = endAddress.isEmpty ? nil : endAddress
+                        try? modelContext.save()
+                        dismiss()
+                    }
                 }
             }
         }

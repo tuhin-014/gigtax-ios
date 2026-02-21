@@ -5,10 +5,39 @@ struct EarningsLoggerView: View {
     @Query(sort: \Earning.date, order: .reverse) private var earnings: [Earning]
     @State private var showAddEarning = false
     @State private var selectedPeriod = 0
+    @State private var editingEarning: Earning?
 
     private var ytdEarnings: Double {
         let startOfYear = Calendar.current.date(from: Calendar.current.dateComponents([.year], from: Date()))!
         return earnings.filter { $0.date >= startOfYear }.reduce(0) { $0 + $1.netAmount }
+    }
+
+    private var periodOptions: [String] { ["All", "This Week", "This Month", "This Quarter", "YTD"] }
+
+    private var filteredEarnings: [Earning] {
+        let cal = Calendar.current
+        let now = Date()
+        switch selectedPeriod {
+        case 1: // This Week
+            let startOfWeek = cal.date(from: cal.dateComponents([.yearForWeekOfYear, .weekOfYear], from: now))!
+            return earnings.filter { $0.date >= startOfWeek }
+        case 2: // This Month
+            let startOfMonth = cal.date(from: cal.dateComponents([.year, .month], from: now))!
+            return earnings.filter { $0.date >= startOfMonth }
+        case 3: // This Quarter
+            let month = cal.component(.month, from: now)
+            let qStart = ((month - 1) / 3) * 3 + 1
+            var comps = cal.dateComponents([.year], from: now)
+            comps.month = qStart
+            comps.day = 1
+            let startOfQuarter = cal.date(from: comps)!
+            return earnings.filter { $0.date >= startOfQuarter }
+        case 4: // YTD
+            let startOfYear = cal.date(from: cal.dateComponents([.year], from: now))!
+            return earnings.filter { $0.date >= startOfYear }
+        default:
+            return Array(earnings)
+        }
     }
 
     private var platformBreakdown: [(platform: String, total: Double)] {
@@ -33,25 +62,44 @@ struct EarningsLoggerView: View {
                 .frame(maxWidth: .infinity)
                 .padding()
 
+                // Period selector (M5)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack {
+                        ForEach(Array(periodOptions.enumerated()), id: \.offset) { index, label in
+                            ChipView(label: label, emoji: "", isSelected: selectedPeriod == index) {
+                                selectedPeriod = index
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+
                 if !platformBreakdown.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("By Platform")
                             .font(.headline)
                         ForEach(platformBreakdown, id: \.platform) { item in
-                            HStack {
-                                Text(item.platform)
-                                    .font(.subheadline)
-                                Spacer()
-                                Text(CurrencyFormatter.format(item.total))
-                                    .font(.subheadline.bold())
+                            NavigationLink {
+                                PlatformDetailView(platformName: item.platform, earnings: earnings.filter { $0.platform == item.platform })
+                            } label: {
+                                VStack(spacing: 4) {
+                                    HStack {
+                                        Text(item.platform)
+                                            .font(.subheadline)
+                                        Spacer()
+                                        Text(CurrencyFormatter.format(item.total))
+                                            .font(.subheadline.bold())
+                                    }
+                                    let maxTotal = platformBreakdown.first?.total ?? 1
+                                    GeometryReader { geo in
+                                        RoundedRectangle(cornerRadius: 4)
+                                            .fill(Color.goldAccent)
+                                            .frame(width: geo.size.width * CGFloat(item.total / maxTotal))
+                                    }
+                                    .frame(height: 8)
+                                }
                             }
-                            let maxTotal = platformBreakdown.first?.total ?? 1
-                            GeometryReader { geo in
-                                RoundedRectangle(cornerRadius: 4)
-                                    .fill(Color.goldAccent)
-                                    .frame(width: geo.size.width * CGFloat(item.total / maxTotal))
-                            }
-                            .frame(height: 8)
+                            .foregroundStyle(.primary)
                         }
                     }
                     .cardStyle()
@@ -63,9 +111,11 @@ struct EarningsLoggerView: View {
                     if earnings.isEmpty {
                         EmptyStateView(emoji: "💰", title: "No earnings yet", message: "Log your first gig earning")
                     } else {
-                        ForEach(earnings.prefix(20)) { earning in
+                        ForEach(filteredEarnings.prefix(20)) { earning in
                             EarningRow(earning: earning)
-                            if earning.id != earnings.prefix(20).last?.id {
+                                .contentShape(Rectangle())
+                                .onTapGesture { editingEarning = earning }
+                            if earning.id != filteredEarnings.prefix(20).last?.id {
                                 Divider()
                             }
                         }
@@ -88,6 +138,9 @@ struct EarningsLoggerView: View {
         }
         .sheet(isPresented: $showAddEarning) {
             AddEarningView()
+        }
+        .sheet(item: $editingEarning) { earning in
+            EditEarningView(earning: earning)
         }
     }
 }
@@ -257,5 +310,147 @@ struct AddEarningView: View {
 
         try? modelContext.save()
         showSetAside = true
+    }
+}
+
+struct EditEarningView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @Bindable var earning: Earning
+    @State private var grossText: String
+    @State private var tipsText: String
+    @State private var feesText: String
+    @State private var date: Date
+    @State private var notes: String
+    @State private var platform: String
+
+    init(earning: Earning) {
+        self.earning = earning
+        _grossText = State(initialValue: String(format: "%.2f", earning.grossAmount))
+        _tipsText = State(initialValue: String(format: "%.2f", earning.tips))
+        _feesText = State(initialValue: String(format: "%.2f", earning.platformFees))
+        _date = State(initialValue: earning.date)
+        _notes = State(initialValue: earning.notes ?? "")
+        _platform = State(initialValue: earning.platform)
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Platform") {
+                    TextField("Platform", text: $platform)
+                }
+                Section("Earnings") {
+                    TextField("Gross", text: $grossText)
+                        .keyboardType(.decimalPad)
+                    TextField("Tips", text: $tipsText)
+                        .keyboardType(.decimalPad)
+                    TextField("Fees", text: $feesText)
+                        .keyboardType(.decimalPad)
+                }
+                Section("Details") {
+                    DatePicker("Date", selection: $date, displayedComponents: .date)
+                    TextField("Notes", text: $notes)
+                }
+            }
+            .navigationTitle("Edit Earning")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        earning.platform = platform
+                        earning.grossAmount = Double(grossText) ?? 0
+                        earning.tips = Double(tipsText) ?? 0
+                        earning.platformFees = Double(feesText) ?? 0
+                        earning.netAmount = earning.grossAmount + earning.tips - earning.platformFees
+                        earning.date = date
+                        earning.notes = notes.isEmpty ? nil : notes
+                        try? modelContext.save()
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+}
+
+// M8: Per-platform detail view
+struct PlatformDetailView: View {
+    let platformName: String
+    let earnings: [Earning]
+
+    private var totalEarnings: Double {
+        earnings.reduce(0) { $0 + $1.netAmount }
+    }
+
+    private var averagePerEntry: Double {
+        earnings.isEmpty ? 0 : totalEarnings / Double(earnings.count)
+    }
+
+    private var bestDay: (date: Date, amount: Double)? {
+        let cal = Calendar.current
+        var daily: [Date: Double] = [:]
+        for e in earnings {
+            let day = cal.startOfDay(for: e.date)
+            daily[day, default: 0] += e.netAmount
+        }
+        return daily.max(by: { $0.value < $1.value }).map { ($0.key, $0.value) }
+    }
+
+    private var bestWeek: Double? {
+        let cal = Calendar.current
+        var weekly: [Int: Double] = [:]
+        for e in earnings {
+            let week = cal.component(.weekOfYear, from: e.date)
+            let year = cal.component(.year, from: e.date)
+            let key = year * 100 + week
+            weekly[key, default: 0] += e.netAmount
+        }
+        return weekly.values.max()
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                VStack(spacing: 8) {
+                    Text(platformName)
+                        .font(.title2.bold())
+                    Text(CurrencyFormatter.format(totalEarnings))
+                        .font(.system(size: 42, weight: .black, design: .rounded))
+                        .foregroundStyle(.goldAccent)
+                    Text("\(earnings.count) entries")
+                        .font(.subheadline)
+                        .foregroundStyle(.warmGray)
+                }
+
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                    StatCard(title: "Avg per Entry", value: CurrencyFormatter.format(averagePerEntry), emoji: "📊", color: .goldAccent)
+                    if let best = bestDay {
+                        StatCard(title: "Best Day", value: CurrencyFormatter.format(best.amount), emoji: "🏆", color: .moneyGreen)
+                    }
+                    if let bestW = bestWeek {
+                        StatCard(title: "Best Week", value: CurrencyFormatter.format(bestW), emoji: "🔥", color: .successTeal)
+                    }
+                    StatCard(title: "Total Entries", value: "\(earnings.count)", emoji: "📝", color: .warmGray)
+                }
+
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("All Earnings")
+                        .font(.headline)
+                    ForEach(earnings) { earning in
+                        EarningRow(earning: earning)
+                        if earning.id != earnings.last?.id {
+                            Divider()
+                        }
+                    }
+                }
+                .cardStyle()
+            }
+            .padding()
+        }
+        .navigationTitle(platformName)
     }
 }

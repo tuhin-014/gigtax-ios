@@ -30,7 +30,10 @@ struct QuarterlyEstimatorView: View {
             .padding()
         }
         .navigationTitle("Quarterly Taxes")
-        .onAppear { ensureQuarterlyPayments() }
+        .onAppear {
+            ensureQuarterlyPayments()
+            recalculateEstimates()
+        }
         .alert("Enter Amount Paid", isPresented: $showPaymentAlert) {
             TextField("Amount", text: $paymentAmountText)
                 .keyboardType(.decimalPad)
@@ -184,6 +187,37 @@ struct QuarterlyEstimatorView: View {
             let payment = QuarterlyPayment(year: year, quarter: q, estimatedAmount: quarterly, dueDate: date)
             modelContext.insert(payment)
             NotificationService.scheduleQuarterlyReminder(quarter: q, dueDate: date, amount: quarterly)
+        }
+        try? modelContext.save()
+    }
+
+    private func recalculateEstimates() {
+        guard !currentYearPayments.isEmpty, let profile = profile else { return }
+        // Only update unpaid quarters
+        let unpaid = currentYearPayments.filter { !$0.isPaid }
+        guard !unpaid.isEmpty else { return }
+
+        let totalEarnings = earnings.reduce(0) { $0 + $1.netAmount }
+        let totalExpenses = expenses.reduce(0) { $0 + $1.amount }
+        let mileageDeduction = trips.filter { $0.classificationRaw == "business" }.reduce(0) { $0 + $1.distanceMiles } * profile.mileageRate
+
+        let daysElapsed = max(1, Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 1)
+        let annualized = (totalEarnings / Double(daysElapsed)) * 365
+        let estimate = TaxCalculationService.calculateTaxes(
+            totalEarnings: max(annualized, profile.estimatedAnnualIncome),
+            totalExpenses: totalExpenses,
+            mileageDeduction: mileageDeduction,
+            filingStatus: profile.filingStatus,
+            state: profile.state,
+            w2Income: profile.hasW2Income ? profile.estimatedW2Income : 0
+        )
+
+        let paidTotal = currentYearPayments.filter { $0.isPaid }.reduce(0.0) { $0 + ($1.paidAmount ?? 0) }
+        let remaining = max(0, estimate.totalTax - paidTotal)
+        let perQuarter = remaining / Double(unpaid.count)
+
+        for payment in unpaid {
+            payment.estimatedAmount = perQuarter
         }
         try? modelContext.save()
     }

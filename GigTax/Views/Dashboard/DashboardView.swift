@@ -56,7 +56,7 @@ struct DashboardView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                if ytdEarnings == 0 && trips.isEmpty {
+                if ytdEarnings == 0 && trips.isEmpty && expenses.isEmpty {
                     emptyState
                 } else {
                     taxSummaryCard
